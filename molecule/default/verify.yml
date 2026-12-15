@@ -1,0 +1,19 @@
+---
+- name: Verify web servers
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Check HTTP response
+      ansible.builtin.uri:
+        url: http://127.0.0.1
+        status_code: 200
+        return_content: true
+      register: webserver_response
+
+    - name: Check page content
+      ansible.builtin.assert:
+        that:
+          - webserver_site_title in webserver_response.content
+        success_msg: Web server works correctly
+        fail_msg: Incorrect web page content

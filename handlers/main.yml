@@ -1,0 +1,15 @@
+---
+- name: Reload nginx service
+  ansible.builtin.service:
+    name: "{{ webserver_service }}"
+    state: reloaded
+  when: not webserver_container_mode
+  listen: Reload nginx
+
+- name: Reload nginx inside container
+  ansible.builtin.command: nginx -s reload
+  changed_when: true
+  when:
+    - webserver_container_mode
+    - not ansible_check_mode
+  listen: Reload nginx

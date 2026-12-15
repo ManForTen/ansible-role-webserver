@@ -1,0 +1,37 @@
+---
+dependency:
+  name: galaxy
+
+driver:
+  name: docker
+
+platforms:
+  - name: node-ubuntu
+    image: geerlingguy/docker-ubuntu2204-ansible:latest
+    pre_build_image: true
+    command: sleep infinity
+    groups:
+      - ubuntu
+      - web
+
+  - name: node-rocky
+    image: geerlingguy/docker-rockylinux9-ansible:latest
+    pre_build_image: true
+    command: sleep infinity
+    groups:
+      - rocky
+      - web
+
+provisioner:
+  name: ansible
+  inventory:
+    group_vars:
+      all:
+        webserver_container_mode: true
+      ubuntu:
+        webserver_site_title: "Ubuntu node"
+      rocky:
+        webserver_site_title: "Rocky node"
+
+verifier:
+  name: ansible
