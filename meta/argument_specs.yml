@@ -12,3 +12,6 @@ argument_specs:
       webserver_container_mode:
         type: bool
         default: false
+      webserver_gzip:
+        type: bool
+        default: true
